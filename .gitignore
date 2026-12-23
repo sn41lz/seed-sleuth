@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.log
+# Generated locally or in CI by scripts/gen-vectors.R
+test/vectors/r.json

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>seed-sleuth: is this column a seeded random number generator?</title>
+<meta name="description" content="Paste a column of numbers and check whether np.random.seed(), set.seed() or random.seed() reproduces it. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f7f5f0'/%3E%3Cpath d='M1 11 5 4l4 6 6-7' fill='none' stroke='%23b3341f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <h1>seed-sleuth</h1>
+  <p class="deck">Paste a column of numbers. If someone made it with a seeded random number generator, this finds the seed.</p>
+</header>
+
+<main>
+  <section class="input" aria-labelledby="input-heading">
+    <h2 id="input-heading">Data</h2>
+
+    <div class="samples" id="samples" role="group" aria-label="Example datasets"></div>
+
+    <label for="data">Numbers or CSV, in their original order</label>
+    <textarea id="data" rows="12" spellcheck="false" autocomplete="off"></textarea>
+    <p class="file">
+      <label class="button" for="file">Open a file</label>
+      <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+      <span>or drop one anywhere on the page</span>
+    </p>
+
+    <div class="field">
+      <label for="column">Column</label>
+      <select id="column"></select>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="seed-from">First seed</label>
+        <input id="seed-from" type="number" min="0" max="2147483647" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="seed-to">Last seed</label>
+        <input id="seed-to" type="number" min="0" max="2147483647" step="1" value="1023">
+      </div>
+      <div class="field">
+        <label for="offsets">Start positions</label>
+        <input id="offsets" type="number" min="1" max="5000" step="1" value="1" aria-describedby="offsets-help">
+      </div>
+    </div>
+    <p class="help" id="offsets-help">Use more start positions if the column may not be the first thing drawn after seeding.</p>
+
+    <button id="run" class="button primary" type="button">Search</button>
+    <p class="help">Everything runs on this page. Your data is never uploaded.</p>
+  </section>
+
+  <section class="output" aria-labelledby="verdict">
+    <div aria-live="polite">
+      <h2 id="verdict">Loading</h2>
+      <p id="explanation"></p>
+    </div>
+    <progress id="progress" max="1" value="0" aria-label="Search progress"></progress>
+    <p class="notice"><strong>A statistical match is a screening signal, not standalone proof of misconduct.</strong> Simulated, placeholder and teaching data match for honest reasons. Check the source and ask the authors first.</p>
+
+    <div id="report" hidden>
+      <figure>
+        <div id="figure" tabindex="0" role="group" aria-label="Figure 1. Use the left and right arrow keys to read values."></div>
+        <div id="tooltip" hidden></div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <p class="actions"><button id="download" class="button" type="button">Download figure (SVG)</button></p>
+
+      <h3>Closest five candidates</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Candidate table">
+        <table id="candidates">
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Generator</th><th scope="col">Distribution</th><th scope="col" class="num">Seed</th><th scope="col" class="num">|r|</th><th scope="col">Fitted a + b·x</th><th scope="col" class="num">Bonferroni p</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="help" id="table-note"></p>
+
+      <details>
+        <summary>Values behind the figure</summary>
+        <div class="scroll tall" tabindex="0" role="region" aria-label="Value table">
+          <table id="values">
+            <thead><tr><th scope="col" class="num">Position</th><th scope="col" class="num">Data</th><th scope="col" class="num">Fitted stream</th><th scope="col" class="num">Residual</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">Method</h2>
+    <p>A seeded generator always returns the same sequence. Scaling, shifting and rounding hide the numbers but keep the pattern, and Pearson correlation ignores scale and shift. The search rebuilds each stream exactly, correlates it with your column, and corrects the p-value for every comparison made.</p>
+    <p>It covers <code>np.random.seed()</code> with <code>rand</code> and <code>randn</code>, R's <code>set.seed()</code> with <code>runif</code> and <code>rnorm</code>, and Python's <code>random.random()</code>.</p>
+    <p><strong>No match does not mean the data is genuine.</strong> The search misses sorted or filtered data, other seeds, non-linear transforms, and other generators, including NumPy's newer <code>default_rng()</code>.</p>
+    <p><a href="https://github.com/sn41lz/seed-sleuth">Source, tests and command line tool</a></p>
+  </section>
+</main>
+</body>
+</html>

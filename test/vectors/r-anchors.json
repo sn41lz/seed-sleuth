@@ -1,0 +1,15 @@
+{
+ "source": "Regression output shipped with R 4.6 (R_HOME/tests/Examples/*.Rout.save), copied by hand",
+ "rnorm_seed1": {
+  "from": "stats-Ex.Rout.save, example(ecdf): x <- rnorm(12); 'knots' are the sorted draws, 'rank' is 12 * Fn(x)",
+  "knots": [-0.8356286, -0.8204684, -0.6264538, -0.3053884, 0.1836433, 0.3295078,
+            0.3898432, 0.4874291, 0.5757814, 0.7383247, 1.5117812, 1.5952808],
+  "rank": [3, 5, 1, 12, 6, 2, 8, 10, 9, 4, 11, 7]
+ },
+ "runif_seed151": {
+  "from": "grDevices-Ex.Rout.save, example(rgb2hsv): set.seed(151); floor(256 * matrix(runif(36), 3, 12)), read by column",
+  "bytes": [122, 221, 199, 137, 113, 157, 116, 210, 88, 244, 200, 76,
+            20, 218, 39, 153, 151, 91, 191, 64, 80, 250, 182, 146,
+            134, 195, 22, 117, 103, 105, 27, 218, 17, 202, 254, 239]
+ }
+}

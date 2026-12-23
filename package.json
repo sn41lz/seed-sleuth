@@ -1,0 +1,24 @@
+{
+  "name": "seed-sleuth",
+  "version": "1.0.0",
+  "description": "Check whether a column of numbers was produced by a seeded random number generator.",
+  "type": "module",
+  "bin": { "seed-sleuth": "cli.mjs" },
+  "exports": {
+    "./detect": "./src/detect.js",
+    "./generators": "./src/generators.js",
+    "./parse": "./src/parse.js",
+    "./svg": "./src/svg.js"
+  },
+  "files": ["src", "cli.mjs"],
+  "scripts": {
+    "test": "node --test",
+    "start": "node serve.mjs",
+    "figure": "node cli.mjs --in examples/scores.csv --column score --out-svg assets/demo-match.svg --title \"A column of scores, reproduced by np.random.seed(42)\""
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["prng", "mersenne-twister", "reproducibility", "research-integrity", "statistics", "numpy", "rstats"],
+  "author": "Sergi Espí Zamora",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/sn41lz/seed-sleuth.git" }
+}
